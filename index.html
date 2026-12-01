@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kashif Ali Turk — NLP, Small Language Models &amp; Low-Resource AI</title>
+  <meta name="description" content="Personal research webpage of Kashif Ali Turk — MSCS researcher focusing on Small Language Models (SLMs), vocabulary adaptation, Perso-Arabic &amp; South Asian NLP, grounded RAG, and edge quantization." />
+  <meta property="og:title" content="Kashif Ali Turk — NLP &amp; Small Language Models Researcher" />
+  <meta property="og:description" content="Efficient Small Language Models, vocabulary surgery, orthographic fidelity, and rigorous evaluation for low-resource South Asian and Perso-Arabic script languages." />
+  <meta property="og:type" content="website" />
+
+  <!-- Scholarly Typography: Source Serif 4 (headings) + Inter (UI/body) + JetBrains Mono (metrics/code) + Amiri (Perso-Arabic RTL) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Top Academic Navigation -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark" aria-hidden="true">KT</span>
+        <span class="brand-name">Kashif Ali Turk</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#top">About</a>
+        <a href="#vision">Research</a>
+        <a href="#publications">Publications</a>
+        <a href="#benchmarks">Benchmarks</a>
+        <a href="#artifacts">Open Source</a>
+        <a href="#systems">Systems</a>
+        <a href="#background">Background</a>
+      </nav>
+      <div class="nav-actions">
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle dark mode" title="Toggle theme">
+          <svg class="sun-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+          <svg class="moon-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero / Academic Profile -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="status-pill">
+            <span class="status-dot" aria-hidden="true"></span>
+            Prospective PhD Applicant &middot; NLP, Efficient SLMs &amp; Low-Resource AI
+          </div>
+          <h1>Kashif Ali Turk</h1>
+          <p class="subtitle">
+            MS Computer Science Researcher &middot; Muhammad Ali Jinnah University (MAJU), Karachi
+          </p>
+          <p class="bio">
+            I am a Natural Language Processing researcher (first author at <strong>ACLing 2026</strong>,
+            <em>8th International Conference on AI in Computational Linguistics</em>) working at the intersection of
+            <strong>Small Language Models (SLMs)</strong>, <strong>vocabulary &amp; tokenizer adaptation</strong>,
+            and <strong>rigorous evaluation for low-resource South Asian and Perso-Arabic script languages</strong>.
+            Supervised by <strong>Dr. Tafseer Ahmed Khan</strong>, my work investigates why frontier multilingual models
+            over-fragment non-Latin scripts and suffer cross-language orthographic contamination&mdash;and how
+            principled vocabulary surgery, lightweight continued pre-training, and edge quantization unlock
+            high-fidelity, sovereign language AI under constrained academic compute budgets.
+          </p>
+          <p class="bio">
+            Using <strong>Sindhi</strong> (a 52-letter Perso-Arabic script spoken by 30M+ people) as an end-to-end
+            empirical testbed, I design generalizable methods transferable across <strong>Urdu, Saraiki, Pashto,
+            Balochi, Kashmiri, Shahmukhi Punjabi, Persian, and Arabic dialects</strong>&mdash;spanning open-weight
+            3B&ndash;6B SLMs, multi-task encoders, 15-benchmark evaluation harnesses, and local quantized RAG systems.
+          </p>
+
+          <div class="link-row">
+            <a class="btn btn-primary" href="mailto:kashifturk014@gmail.com">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+              Email
+            </a>
+            <a class="btn btn-outline" href="https://huggingface.co/Kashif786" target="_blank" rel="noopener noreferrer">
+              Hugging Face (Kashif786)
+            </a>
+            <a class="btn btn-outline" href="https://github.com/kashifaliturk" target="_blank" rel="noopener noreferrer">
+              GitHub
+            </a>
+            <a class="btn btn-outline" href="#publications">
+              Publications &amp; BibTeX
+            </a>
+            <a class="btn btn-ghost" href="#contact" title="Add your CV PDF link in assets/cv.pdf">
+              CV (Upon Request)
+            </a>
+          </div>
+        </div>
+
+        <aside class="hero-card" aria-label="Researcher Profile Card">
+          <div class="avatar-frame">
+            <!-- Replace with <img src="assets/avatar.jpg" alt="Kashif Ali Turk" /> once photo is added -->
+            <div class="avatar-monogram" aria-label="Kashif Ali Turk">
+              <span>KT</span>
+              <small dir="rtl" lang="sd" class="sd-script">ڪاشف</small>
+            </div>
+          </div>
+          <div class="profile-meta">
+            <div class="meta-item">
+              <span class="meta-label">Affiliation</span>
+              <span class="meta-value">Muhammad Ali Jinnah University (MAJU)</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label">Thesis Advisor</span>
+              <span class="meta-value">Dr. Tafseer Ahmed Khan</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label">Research Areas</span>
+              <span class="meta-value">Low-Resource NLP &middot; SLMs &middot; Perso-Arabic Scripts &middot; Grounded RAG &middot; Quantization</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label">Location</span>
+              <span class="meta-value">Karachi, Pakistan (Open to Global PhD)</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Headline Quantitative Impact Strip -->
+      <div class="container">
+        <div class="metrics-strip" aria-label="Key Research Highlights">
+          <div class="metric-tile">
+            <div class="metric-value">100<span class="metric-unit">/100</span></div>
+            <div class="metric-label">52-Letter Orthographic Purity (0 leaks vs. 26&ndash;42 on Base)</div>
+          </div>
+          <div class="metric-tile">
+            <div class="metric-value">&minus;24.9<span class="metric-unit">%</span></div>
+            <div class="metric-label">Sindhi Token Fertility (2.238 &rarr; 1.681 tok/word, 132k vocab)</div>
+          </div>
+          <div class="metric-tile">
+            <div class="metric-value">&minus;4.12<span class="metric-unit"> GB</span></div>
+            <div class="metric-label">BF16 VRAM Saved via Modality &amp; 50% Vocab Pruning</div>
+          </div>
+          <div class="metric-tile">
+            <div class="metric-value">111.5<span class="metric-unit"> w/s</span></div>
+            <div class="metric-label">Edge GGUF Q5_K_M Speed (1.64 J/word, 2.32 GiB)</div>
+          </div>
+          <div class="metric-tile">
+            <div class="metric-value">&lt;$18</div>
+            <div class="metric-label">Full H100 CPT+SFT Adaptation Cost (E4B: $17.94, E2B: $11.27)</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Broader PhD Research Vision -->
+    <section id="vision" class="section">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Broader Research Agenda</p>
+          <h2>Research Vision &amp; Core Pillars</h2>
+          <p class="section-desc">
+            Over 600 million speakers across South, Central, and West Asia communicate in Perso-Arabic and regional
+            scripts that remain severely underserved by frontier models. My research builds generalizable,
+            compute-efficient foundations for equitable multilingual AI.
+          </p>
+        </div>
+
+        <div class="pillars-grid">
+          <article class="pillar-card">
+            <span class="pillar-num">01</span>
+            <h3>Vocabulary Surgery &amp; Subword Efficiency</h3>
+            <p>
+              Investigating embedding-matrix bloat and subword over-fragmentation in multilingual transformers.
+              By pairing 50% vocabulary pruning (<code>262k &rarr; 132k</code>) with linguistically guided BPE
+              extension and compositional embedding initialization, we reduce fertility across Perso-Arabic scripts
+              while cutting memory overhead by &gt;27%.
+            </p>
+          </article>
+
+          <article class="pillar-card">
+            <span class="pillar-num">02</span>
+            <h3>Orthographic Fidelity Across Shared Scripts</h3>
+            <p>
+              Diagnosing and eliminating cross-lingual script contamination&mdash;where high-resource neighbors
+              (Arabic, Urdu, Persian) bleed orthographically into distinct lower-resource alphabets (e.g., Sindhi's
+              52-letter system, Kashmiri, Pashto, Shahmukhi). Achieving zero-leakage generation without degrading
+              downstream reasoning.
+            </p>
+          </article>
+
+          <article class="pillar-card">
+            <span class="pillar-num">03</span>
+            <h3>Compute-Efficient SLMs &amp; Edge Quantization</h3>
+            <p>
+              Designing reproducible sub-$20 continued pre-training and SFT recipes for 3B&ndash;6B Small Language
+              Models, paired with systematic post-training quantization audits (<code>Q8_0</code>,
+              <code>Q5_K_M</code>, <code>Q4_K_M</code>, NF4/INT8) tracking accuracy retention, latency, and
+              energy per generated word (<code>J/word</code>).
+            </p>
+          </article>
+
+          <article class="pillar-card">
+            <span class="pillar-num">04</span>
+            <h3>Grounded RAG &amp; Honest Benchmark Auditing</h3>
+            <p>
+              Building retrieval-augmented architectures with calibrated false-premise abstention and multi-chunk
+              citation fidelity. Advocating rigorous evaluation methodology: preserving strict Gold-Standard POS
+              tagsets and reporting both CoNLL Strict and SemEval-2013 Entity-Level NER side-by-side.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Publications, Preprints & MS Thesis -->
+    <section id="publications" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Scholarly Output</p>
+          <h2>Publications &amp; Preprints</h2>
+          <p class="section-desc">
+            Peer-reviewed conference research and active MS thesis work at Muhammad Ali Jinnah University (MAJU)
+            with all models, tokenizers, datasets, and evaluation protocols released openly for reproducibility.
+          </p>
+        </div>
+
+        <div class="pub-list">
+          <article class="pub-item">
+            <div class="pub-badge-col">
+              <span class="venue-badge venue-primary">ACLing 2026</span>
+              <span class="status-tag">Peer-Reviewed &middot; First Author</span>
+            </div>
+            <div class="pub-body">
+              <h3>Fix the Tokenizer First: Vocabulary Extension and Continued Pre-training for Sindhi</h3>
+              <p class="pub-authors"><strong>Kashif Ali Turk</strong>, Tafseer Ahmed Khan</p>
+              <p class="pub-venue">8th International Conference on AI in Computational Linguistics (ACLing 2026), 25&ndash;26 November 2026 &middot; The British University in Dubai, UAE / Jadara University, Jordan (Paper ID: 314)</p>
+              <p class="pub-abstract">
+                Demonstrates that resolving subword fragmentation prior to continued pre-training substantially
+                improves representation quality for low-resource Perso-Arabic Sindhi. Releases vocabulary-extended
+                multilingual encoders and CPT checkpoints (<code>sindhi-mbert-base-136k-cpt</code>, validation
+                perplexity <code>13.83</code>, eliminating <code>[UNK]</code> fragmentation on 52-letter Sindhi)
+                alongside strong downstream transfer in joint multi-task NER, POS tagging, and sentiment
+                classification (<code>Sindhi-DistilmBERT-MultiTask</code>, <code>147.80M</code> params).
+              </p>
+              <div class="pub-links">
+                <a class="pill" href="https://acling2026.netlify.app/c/acl26-314-a1/" target="_blank" rel="noopener noreferrer">Verified Credential (ACL26-314-A1)</a>
+                <a class="pill" href="https://huggingface.co/Kashif786/sindhi-mbert-base-136k-cpt" target="_blank" rel="noopener noreferrer">mBERT-136k CPT</a>
+                <a class="pill" href="https://huggingface.co/Kashif786/Sindhi-DistilmBERT-MultiTask" target="_blank" rel="noopener noreferrer">MultiTask Encoder</a>
+                <a class="pill" href="https://huggingface.co/Kashif786/mbert-sindhi-tokenizer" target="_blank" rel="noopener noreferrer">mBERT Tokenizer</a>
+                <button class="pill pill-btn" type="button" data-bib="bib-acling2026">Copy BibTeX</button>
+              </div>
+              <pre id="bib-acling2026" class="bibtex-box" hidden>@inproceedings{turk2026fixtokenizer,
+  title     = {Fix the Tokenizer First: Vocabulary Extension and Continued Pre-training for Sindhi},
+  author    = {Kashif Ali Turk and Tafseer Ahmed Khan},
+  booktitle = {Proceedings of the 8th International Conference on AI in Computational Linguistics (ACLing 2026)},
+  year      = {2026},
+  month     = {November},
+  note      = {Paper ID: 314; Credential: https://acling2026.netlify.app/c/acl26-314-a1/}
+}</pre>
+            </div>
+          </article>
+
+          <article class="pub-item">
+            <div class="pub-badge-col">
+              <span class="venue-badge">MS Thesis &middot; 2026</span>
+              <span class="status-tag">Manuscript in Preparation</span>
+            </div>
+            <div class="pub-body">
+              <h3>Vocabulary-Pruned and Orthographically Pure Small Language Models for Low-Resource Perso-Arabic NLP: A Comprehensive Study on Sindhi</h3>
+              <p class="pub-authors"><strong>Kashif Ali Turk</strong>, Tafseer Ahmed Khan</p>
+              <p class="pub-venue">Department of Computer Science, Muhammad Ali Jinnah University (MAJU), Karachi</p>
+              <p class="pub-abstract">
+                Introduces modality- and vocabulary-pruned Gemma-4 architectures (<code>5.74B</code> E4B and
+                <code>3.27B</code> E2B) with a 132,608-token optimal Sindhi BPE tokenizer, Stage-1 CPT
+                (<code>78.91M</code> tokens), and Stage-2 SFT (<code>6,540</code> conversations). Evaluated across
+                15 standardized benchmarks (26 model variants including BF16 and GGUF/BnB quantizations), achieving
+                <strong>100/100 (0 leaks)</strong> orthographic purity, <strong>+11.93 F1</strong> on MultiTask-RAG-QA,
+                <strong>+15.20%</strong> on strict UD_Sindhi-Isra POS, and <strong>40.18 ChrF++</strong> across
+                FLORES-200 6-direction translation.
+              </p>
+              <div class="pub-links">
+                <a class="pill" href="https://huggingface.co/Kashif786/sindhi-gemma-4-E4B-it-132k-v2-sft" target="_blank" rel="noopener noreferrer">E4B Model</a>
+                <a class="pill" href="https://huggingface.co/Kashif786/sindhi-gemma-4-E2B-it-132k-v2-sft" target="_blank" rel="noopener noreferrer">E2B Model</a>
+                <a class="pill" href="https://huggingface.co/Kashif786/sindhi-gemma-4-E4B-it-132k-v2-sft-GGUF" target="_blank" rel="noopener noreferrer">GGUF Quantized</a>
+                <a class="pill" href="https://huggingface.co/Kashif786/gemma-4-132k-sindhi-optimal-tokenizer" target="_blank" rel="noopener noreferrer">132k Tokenizer</a>
+                <button class="pill pill-btn" type="button" data-bib="bib-gemma4">Copy BibTeX</button>
+              </div>
+              <pre id="bib-gemma4" class="bibtex-box" hidden>@misc{turk2026sindhigemma4,
+  title        = {Vocabulary-Pruned and Orthographically Pure Small Language Models for Low-Resource Perso-Arabic NLP: A Comprehensive Study on Sindhi},
+  author       = {Kashif Ali Turk and Tafseer Ahmed Khan},
+  year         = {2026},
+  institution  = {Muhammad Ali Jinnah University (MAJU), Karachi},
+  howpublished = {\url{https://huggingface.co/Kashif786/sindhi-gemma-4-E4B-it-132k-v2-sft}}
+}</pre>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Verified 15-Benchmark Evaluation Table -->
+    <section id="benchmarks" class="section">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Empirical Rigor</p>
+          <h2>Verified 15-Benchmark Evaluation Suite</h2>
+          <p class="section-desc">
+            Deterministic greedy evaluation (<code>temperature=0.0</code>, NVIDIA L40S) comparing unmodified
+            Gemma-4 baselines against our pruned 132k Sindhi SLMs and production <code>Q5_K_M</code> GGUF release.
+          </p>
+        </div>
+
+        <div class="filter-bar" role="tablist" aria-label="Filter Benchmarks">
+          <button class="filter-btn active" type="button" data-bench-filter="all">All 15 Benchmarks</button>
+          <button class="filter-btn" type="button" data-bench-filter="rag">RAG &amp; Purity</button>
+          <button class="filter-btn" type="button" data-bench-filter="nlp">POS, NER &amp; Reading</button>
+          <button class="filter-btn" type="button" data-bench-filter="mt">Translation &amp; Gen</button>
+        </div>
+
+        <div class="table-wrap">
+          <table class="bench-table">
+            <thead>
+              <tr>
+                <th>Benchmark</th>
+                <th>Metric</th>
+                <th>E4B Base<br /><span class="th-sub">7.94B &middot; 14.85 GB</span></th>
+                <th class="col-highlight">E4B-132k (Ours)<br /><span class="th-sub">5.74B &middot; 10.73 GB</span></th>
+                <th>E4B Q5_K_M<br /><span class="th-sub">GGUF &middot; 4.01 GiB</span></th>
+                <th>E2B-132k (Ours)<br /><span class="th-sub">3.27B &middot; 6.11 GB</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-cat="rag">
+                <td><strong>OrthoPurity-100</strong></td>
+                <td>Pure Rows (Leaks)</td>
+                <td>82/100 (26)</td>
+                <td class="col-highlight win">100/100 (0)</td>
+                <td class="win">100/100 (0)</td>
+                <td class="win">100/100 (0)</td>
+              </tr>
+              <tr data-cat="rag">
+                <td><strong>MultiTask-RAG-QA-80</strong></td>
+                <td>Overall F1 / KW Rec</td>
+                <td>57.50 / 71.25</td>
+                <td class="col-highlight win">69.43 / 86.25</td>
+                <td class="win">69.81 / 82.50</td>
+                <td>64.92 / 77.50</td>
+              </tr>
+              <tr data-cat="rag">
+                <td><strong>WikiRAG-100</strong></td>
+                <td>Answerable F1</td>
+                <td>54.15%</td>
+                <td class="col-highlight win">59.25%</td>
+                <td>58.01%</td>
+                <td class="win">59.33%</td>
+              </tr>
+              <tr data-cat="rag">
+                <td><strong>MultiChunk-Edge-RAG-45</strong></td>
+                <td>Pass Rate (Pure)</td>
+                <td>100.0% (43/45)</td>
+                <td class="col-highlight">97.78% (45/45)</td>
+                <td>97.78% (45/45)</td>
+                <td>95.56% (45/45)</td>
+              </tr>
+              <tr data-cat="mt">
+                <td><strong>Instruct-100</strong></td>
+                <td>Token F1 (Pure)</td>
+                <td>44.67% (93)</td>
+                <td class="col-highlight win">48.24% (100)</td>
+                <td>44.17% (97)</td>
+                <td>45.01% (100)</td>
+              </tr>
+              <tr data-cat="mt">
+                <td><strong>Summarization-100</strong></td>
+                <td>ROUGE-L (Pure)</td>
+                <td>23.80 (96)</td>
+                <td class="col-highlight">20.89 (100)</td>
+                <td>22.60 (100)</td>
+                <td class="win">24.44 (98)</td>
+              </tr>
+              <tr data-cat="nlp">
+                <td><strong>Official SdQuAD-1860</strong></td>
+                <td>Token F1 (Purity)</td>
+                <td>22.78% (83.2%)</td>
+                <td class="col-highlight win">26.29% (95.4%)</td>
+                <td>22.86% (95.6%)</td>
+                <td>25.24% (96.4%)</td>
+              </tr>
+              <tr data-cat="nlp">
+                <td><strong>Meta Belebele-900 (sd)</strong></td>
+                <td>Accuracy</td>
+                <td>65.78%</td>
+                <td class="col-highlight">65.78%</td>
+                <td>61.33%</td>
+                <td>48.00%</td>
+              </tr>
+              <tr data-cat="nlp">
+                <td><strong>ACL SIB-200 (204)</strong></td>
+                <td>Topic Accuracy</td>
+                <td>84.80%</td>
+                <td class="col-highlight">83.82%</td>
+                <td>80.39%</td>
+                <td>80.39% (+4.9)</td>
+              </tr>
+              <tr data-cat="nlp">
+                <td><strong>UD_Sindhi-Isra POS-500</strong></td>
+                <td>Strict 15-Tag Acc</td>
+                <td>60.00%</td>
+                <td class="col-highlight win">75.20%</td>
+                <td>65.60%</td>
+                <td>56.80% (+12.8)</td>
+              </tr>
+              <tr data-cat="nlp">
+                <td><strong>SiPOS-100 (1,009 tok)</strong></td>
+                <td>Strict 16-Tag (@Match)</td>
+                <td>67.49% (71.1%)</td>
+                <td class="col-highlight win">76.21% (76.8%)</td>
+                <td class="win">76.41% (77.0%)</td>
+                <td>69.47% (71.0%)</td>
+              </tr>
+              <tr data-cat="nlp">
+                <td><strong>SiNER-100 (241 ent)</strong></td>
+                <td>SemEval F1 / Strict F1</td>
+                <td>62.84 / 54.13</td>
+                <td class="col-highlight">61.97 / 46.48</td>
+                <td>60.20 / 42.29</td>
+                <td>53.04 / 38.26</td>
+              </tr>
+              <tr data-cat="mt">
+                <td><strong>FLORES-200 6-Dir (660)</strong></td>
+                <td>Mean Sent ChrF++</td>
+                <td>39.29</td>
+                <td class="col-highlight win">40.18</td>
+                <td>39.52</td>
+                <td>31.32</td>
+              </tr>
+              <tr data-cat="mt">
+                <td><strong>FLORES+Curated (220)</strong></td>
+                <td>EN&rarr;SD / SD&rarr;EN ChrF++</td>
+                <td>39.00 / 54.25</td>
+                <td class="col-highlight win">41.00 / 57.47</td>
+                <td>39.60 / 55.63</td>
+                <td>35.95 / 49.57</td>
+              </tr>
+              <tr data-cat="nlp">
+                <td><strong>Zenodo Muskan MCQ-100</strong></td>
+                <td>MCQ Accuracy</td>
+                <td>44.00%</td>
+                <td class="col-highlight">44.00%</td>
+                <td class="win">46.00%</td>
+                <td>29.00%</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">
+          <strong>Evaluation Transparency:</strong> POS benchmarks preserve unmodified official Gold Standard tagsets
+          (zero cross-class tag merging). SiNER-100 reports both SemEval-2013 Entity-Level Type F1 and strict
+          CoNLL-2003 exact-span F1 side-by-side (matched-entity label accuracy: <code>80.98%</code> on E4B-132k and
+          <code>84.03%</code> on E4B Q5_K_M vs. <code>77.84%</code> Base).
+        </p>
+
+        <!-- Live RTL Linguistic Showcase -->
+        <div class="rtl-showcase">
+          <div class="rtl-header">
+            <span class="eyebrow">Live Script Analysis Example</span>
+            <span class="rtl-model-tag">Sindhi-DistilmBERT-MultiTask (147.80M, Joint Single-Pass)</span>
+          </div>
+          <p class="rtl-sentence" dir="rtl" lang="sd">
+            شاھ عبداللطيف ڀٽائي سنڌ جو عظيم شاعر آهي ۽ موهن جو دڙو لاڙڪاڻي ۾ واقع آهي.
+          </p>
+          <div class="rtl-tokens" dir="rtl" lang="sd">
+            <span class="tok ent-person">شاھ عبداللطيف ڀٽائي <em>PERSON &middot; PROPN</em></span>
+            <span class="tok ent-gpe">سنڌ <em>GPE &middot; PROPN</em></span>
+            <span class="tok">جو <em>ADP</em></span>
+            <span class="tok">عظيم <em>ADJ</em></span>
+            <span class="tok">شاعر <em>NOUN</em></span>
+            <span class="tok">آهي <em>AUX</em></span>
+            <span class="tok">۽ <em>CONJ</em></span>
+            <span class="tok ent-loc">موهن جو دڙو <em>LOC &middot; PROPN</em></span>
+            <span class="tok ent-gpe">لاڙڪاڻي <em>GPE &middot; PROPN</em></span>
+            <span class="tok">۾ <em>ADP</em></span>
+            <span class="tok">واقع <em>VERB</em></span>
+            <span class="tok">آهي <em>AUX</em></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Open-Source Models, Tokenizers & Datasets -->
+    <section id="artifacts" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Open Science</p>
+          <h2>Released Models, Tokenizers &amp; Benchmarks</h2>
+          <p class="section-desc">
+            All flagship checkpoints, GGUF edge releases, cross-architecture tokenizers, and curated evaluation
+            benchmarks are openly documented on Hugging Face.
+          </p>
+        </div>
+
+        <div class="filter-bar" role="tablist" aria-label="Filter Open Source Artifacts">
+          <button class="filter-btn active" type="button" data-art-filter="slm">Flagship SLMs (4)</button>
+          <button class="filter-btn" type="button" data-art-filter="enc">Encoders (3)</button>
+          <button class="filter-btn" type="button" data-art-filter="tok">Tokenizers (6)</button>
+          <button class="filter-btn" type="button" data-art-filter="data">Benchmarks &amp; Corpora (8)</button>
+        </div>
+
+        <div class="cards-grid" id="artifacts-grid">
+          <!-- Flagship SLMs (4) -->
+          <a class="artifact-card" data-group="slm" href="https://huggingface.co/Kashif786/sindhi-gemma-4-E4B-it-132k-v2-sft" target="_blank" rel="noopener noreferrer">
+            <div class="card-top"><span class="tag tag-slm">BF16 SLM</span><span class="card-stat">5.74B</span></div>
+            <h3>sindhi-gemma-4-E4B-it-132k-v2-sft</h3>
+            <p>Flagship vocabulary-pruned Sindhi LLM. 100/100 purity, 69.43% MultiTask-RAG F1, 75.20% UD-POS, 40.18 FLORES-6Dir.</p>
+          </a>
+          <a class="artifact-card" data-group="slm" href="https://huggingface.co/Kashif786/sindhi-gemma-4-E4B-it-132k-v2-sft-GGUF" target="_blank" rel="noopener noreferrer">
+            <div class="card-top"><span class="tag tag-gguf">GGUF Edge</span><span class="card-stat">4.01 GiB</span></div>
+            <h3>sindhi-gemma-4-E4B-it-132k-v2-sft-GGUF</h3>
+            <p>Production Q8_0 / Q5_K_M / Q4_K_M checkpoints for llama.cpp, Ollama, and LM Studio. 72.6 w/s, 2.77 J/word.</p>
+          </a>
+          <a class="artifact-card" data-group="slm" href="https://huggingface.co/Kashif786/sindhi-gemma-4-E2B-it-132k-v2-sft" target="_blank" rel="noopener noreferrer">
+            <div class="card-top"><span class="tag tag-slm">BF16 Edge SLM</span><span class="card-stat">3.27B</span></div>
+            <h3>sindhi-gemma-4-E2B-it-132k-v2-sft</h3>
+            <p>Compact 3.27B Sindhi LLM (6.11 GB VRAM, 2.94&times; throughput vs. Base). 100/100 purity, +12.8% UD-POS, +4.9% SIB-200.</p>
+          </a>
+          <a class="artifact-card" data-group="slm" href="https://huggingface.co/Kashif786/sindhi-gemma-4-E2B-it-132k-v2-sft-GGUF" target="_blank" rel="noopener noreferrer">
+            <div class="card-top"><span class="tag tag-gguf">GGUF Edge</span><span class="card-stat">2.32 GiB</span></div>
+            <h3>sindhi-gemma-4-E2B-it-132k-v2-sft-GGUF</h3>
+            <p>Ultra-lightweight laptop &amp; 4 GB GPU deployment. 111.5 Sindhi words/sec, 1.64 J/word, 100/100 orthographic purity.</p>
+          </a>
+
+          <!-- Encoders (3) -->
+          <a class="artifact-card" data-group="enc" href="https://huggingface.co/Kashif786/Sindhi-DistilmBERT-MultiTask" target="_blank" rel="noopener noreferrer" hidden>
+            <div class="card-top"><span class="tag tag-enc">Multi-Task Encoder</span><span class="card-stat">147.8M</span></div>
+            <h3>Sindhi-DistilmBERT-MultiTask</h3>
+            <p>Shared extended-vocab Distil-mBERT (136.5k vocab) with 3 parallel heads for joint Sindhi NER (23 BIO), POS (18), and Sentiment.</p>
+          </a>
+          <a class="artifact-card" data-group="enc" href="https://huggingface.co/Kashif786/sindhi-mbert-base-136k-cpt" target="_blank" rel="noopener noreferrer" hidden>
+            <div class="card-top"><span class="tag tag-enc">MLM CPT Encoder</span><span class="card-stat">191M</span></div>
+            <h3>sindhi-mbert-base-136k-cpt</h3>
+            <p>Vocabulary-extended mBERT continued-pretrained for 21,085 steps (Val Perplexity 13.83) ready for downstream Sindhi fine-tuning.</p>
+          </a>
+          <a class="artifact-card" data-group="enc" href="https://huggingface.co/Kashif786/xlm-roberta-large-sindhi-extended" target="_blank" rel="noopener noreferrer" hidden>
+            <div class="card-top"><span class="tag tag-enc">Extended Backbone</span><span class="card-stat">575M</span></div>
+            <h3>xlm-roberta-large-sindhi-extended</h3>
+            <p>XLM-RoBERTa-Large resized from 250k to 264,636 tokens (+14,634 Sindhi subwords, 0 UNK) for high-capacity cross-lingual MLM.</p>
+          </a>
+
+          <!-- Tokenizers (6) -->
+          <a class="artifact-card" data-group="tok" href="https://huggingface.co/Kashif786/gemma-4-132k-sindhi-optimal-tokenizer" target="_blank" rel="noopener noreferrer" hidden>
+            <div class="card-top"><span class="tag tag-tok">Flagship BPE</span><span class="card-stat">132,608</span></div>
+            <h3>gemma-4-132k-sindhi-optimal-tokenizer</h3>
+            <p>Pruned Gemma-4 tokenizer + 1,536 linguistically guided 52-letter Sindhi subwords (1.681 tok/word corpus fertility).</p>
+          </a>
+          <a class="artifact-card" data-group="tok" href="https://huggingface.co/Kashif786/mbert-sindhi-tokenizer" target="_blank" rel="noopener noreferrer" hidden>
+            <div class="card-top"><span class="tag tag-tok">WordPiece</span><span class="card-stat">136,248</span></div>
+            <h3>mbert-sindhi-tokenizer</h3>
+            <p>mBERT extended by +16,701 Sindhi WordPiece tokens (1.27 tok/word on 52-letter Sindhi prose, 0 [UNK]).</p>
+          </a>
+          <a class="artifact-card" data-group="tok" href="https://huggingface.co/Kashif786/xlm-roberta-sindhi-tokenizer" target="_blank" rel="noopener noreferrer" hidden>
+            <div class="card-top"><span class="tag tag-tok">Unigram</span><span class="card-stat">266,090</span></div>
+            <h3>xlm-roberta-sindhi-tokenizer</h3>
+            <p>XLM-RoBERTa Unigram tokenizer extended by +16,088 Sindhi subwords (1.57 tok/word, 0 &lt;unk&gt;).</p>
+          </a>
+          <a class="artifact-card" data-group="tok" href="https://huggingface.co/Kashif786/gemma3-1b-sindhi-tokenizer" target="_blank" rel="noopener noreferrer" hidden>
+            <div class="card-top"><span class="tag tag-tok">BPE</span><span class="card-stat">280,212</span></div>
+            <h3>gemma3-1b-sindhi-tokenizer</h3>
+            <p>Gemma-3 vocabulary extension with Sindhi BPE merges achieving 1.30 tokens/word fertility.</p>
+          </a>
+          <a class="artifact-card" data-group="tok" href="https://huggingface.co/Kashif786/gemma-7b-it-sindhi-tokenizer" target="_blank" rel="noopener noreferrer" hidden>
+            <div class="card-top"><span class="tag tag-tok">Unigram</span><span class="card-stat">274,442</span></div>
+            <h3>gemma-7b-it-sindhi-tokenizer</h3>
+            <p>Gemma-7B tokenizer extended with a custom Sindhi Unigram vocabulary (1.20 tok/word fertility).</p>
+          </a>
+          <a class="artifact-card" data-group="tok" href="https://huggingface.co/Kashif786/sindhi_wordpiece_20k_3M" target="_blank" rel="noopener noreferrer" hidden>
+            <div class="card-top"><span class="tag tag-tok">Monolingual</span><span class="card-stat">20,000</span></div>
+            <h3>sindhi_wordpiece_20k_3M</h3>
+            <p>Compact from-scratch WordPiece tokenizer trained on 3M Sindhi sentences achieving 1.12 tokens/word.</p>
+          </a>
+
+          <!-- Benchmarks & Corpora (8) -->
+          <a class="artifact-card" data-group="data" href="https://huggingface.co/datasets/Kashif786/Sindhi-MultiChunk-Edge-RAG-45" target="_blank" rel="noopener noreferrer" hidden>
+            <div class="card-top"><span class="tag tag-data">RAG Benchmark</span><span class="card-stat">45 Items</span></div>
+            <h3>Sindhi-MultiChunk-Edge-RAG-45</h3>
+            <p>Stress-tests multi-chunk distractor resistance, source citation grounding, abstention, and edge reasoning in Sindhi.</p>
+          </a>
+          <a class="artifact-card" data-group="data" href="https://huggingface.co/datasets/Kashif786/Sindhi-MultiTask-RAG-QA-80" target="_blank" rel="noopener noreferrer" hidden>
+            <div class="card-top"><span class="tag tag-data">RAG Benchmark</span><span class="card-stat">80 Items</span></div>
+            <h3>Sindhi-MultiTask-RAG-QA-80</h3>
+            <p>Evaluates grounded context QA (70 items) and closed-book recall (10 items) with keyword fact recall scoring.</p>
+          </a>
+          <a class="artifact-card" data-group="data" href="https://huggingface.co/datasets/Kashif786/Sindhi-Wikipedia-RAG-Benchmark-100" target="_blank" rel="noopener noreferrer" hidden>
+            <div class="card-top"><span class="tag tag-data">RAG Benchmark</span><span class="card-stat">100 Items</span></div>
+            <h3>Sindhi-Wikipedia-RAG-Benchmark-100</h3>
+            <p>Encyclopedic Sindhi QA with 10 adversarial false-premise items testing hallucination resistance and abstention.</p>
+          </a>
+          <a class="artifact-card" data-group="data" href="https://huggingface.co/datasets/Kashif786/Sindhi-Instruct-And-Purity-Bench-200" target="_blank" rel="noopener noreferrer" hidden>
+            <div class="card-top"><span class="tag tag-data">Purity Benchmark</span><span class="card-stat">200 Items</span></div>
+            <h3>Sindhi-Instruct-And-Purity-Bench-200</h3>
+            <p>Joint evaluation of instruction following (100) and strict 52-letter Perso-Arabic orthographic purity (100).</p>
+          </a>
+          <a class="artifact-card" data-group="data" href="https://huggingface.co/datasets/Kashif786/Sindhi-Abstractive-Summarization-100" target="_blank" rel="noopener noreferrer" hidden>
+            <div class="card-top"><span class="tag tag-data">Summarization</span><span class="card-stat">100 Items</span></div>
+            <h3>Sindhi-Abstractive-Summarization-100</h3>
+            <p>Curated Sindhi and cross-lingual EN&rarr;SD abstractive summarization benchmark with compression &amp; purity checks.</p>
+          </a>
+          <a class="artifact-card" data-group="data" href="https://huggingface.co/datasets/Kashif786/sindhi-gemma4-nextgen-cpt-corpus" target="_blank" rel="noopener noreferrer" hidden>
+            <div class="card-top"><span class="tag tag-data">CPT Corpus</span><span class="card-stat">227.6 MB</span></div>
+            <h3>sindhi-gemma4-nextgen-cpt-corpus</h3>
+            <p>Cleaned, Unicode-normalized 52-letter Sindhi continued pre-training corpus (78.91M tokens).</p>
+          </a>
+          <a class="artifact-card" data-group="data" href="https://huggingface.co/datasets/Kashif786/sindhi-gemma4-nextgen-sft-v3" target="_blank" rel="noopener noreferrer" hidden>
+            <div class="card-top"><span class="tag tag-data">SFT Dataset</span><span class="card-stat">6,540 Conv</span></div>
+            <h3>sindhi-gemma4-nextgen-sft-v3</h3>
+            <p>High-purity instruction, RAG grounding, false-premise abstention, translation, and NLP tagging conversations.</p>
+          </a>
+          <a class="artifact-card" data-group="data" href="https://huggingface.co/datasets/Kashif786/sindhi-gold-corpus-mlm" target="_blank" rel="noopener noreferrer" hidden>
+            <div class="card-top"><span class="tag tag-data">MLM Corpus</span><span class="card-stat">797.8 MB</span></div>
+            <h3>sindhi-gold-corpus-mlm</h3>
+            <p>Large-scale cleaned Sindhi corpus supporting encoder continued pre-training (mBERT, Distil-mBERT, XLM-R).</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Research Systems & Engineering -->
+    <section id="systems" class="section">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Systems &amp; Reproducibility</p>
+          <h2>Research Infrastructure &amp; Software</h2>
+        </div>
+        <div class="systems-grid">
+          <article class="system-card">
+            <div>
+              <h3>Local Quantized Sindhi RAG Engine</h3>
+              <p>
+                End-to-end offline Retrieval-Augmented Generation stack serving <code>Sindhi-Gemma-4-E4B Q5_K_M</code>
+                over <code>llama-server</code>, paired with hybrid Sindhi retrieval, FastAPI backend, RTL-first web UI,
+                and calibrated abstention when retrieved context lacks evidence.
+              </p>
+            </div>
+            <span class="sys-meta">llama.cpp &middot; FastAPI &middot; Hybrid RAG &middot; RTL UI</span>
+          </article>
+
+          <article class="system-card">
+            <div>
+              <h3>26-Model / 15-Benchmark Evaluation &amp; Audit Harness</h3>
+              <p>
+                Reproducible evaluation suite covering RAG, orthographic purity, translation (FLORES-200), reading
+                comprehension (Belebele, SdQuAD), topic classification (SIB-200), strict Gold-Standard POS alignment,
+                and dual-protocol CoNLL/SemEval-2013 NER auditing with automated parity verification.
+              </p>
+            </div>
+            <span class="sys-meta">Python &middot; Strict Alignment &middot; Hardware Telemetry (VRAM, w/s, J/w)</span>
+          </article>
+
+          <article class="system-card">
+            <div>
+              <h3>Perso-Arabic Normalization &amp; Dataset Engine</h3>
+              <p>
+                Unicode canonicalization and orthographic filtering pipeline engineered specifically for 52-letter
+                Sindhi script integrity&mdash;detecting and eliminating cross-script Arabic/Urdu codepoint drift across
+                multi-million-sentence pre-training and instruction corpora.
+              </p>
+            </div>
+            <span class="sys-meta">Unicode NFC &middot; 52-Letter Validator &middot; Deduplication</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education & Contact -->
+    <section id="background" class="section section-alt">
+      <div class="container two-col">
+        <div>
+          <p class="eyebrow">Academic Background</p>
+          <h2>Education</h2>
+          <div class="timeline">
+            <div class="timeline-item">
+              <span class="tl-date">2025 &ndash; 2026</span>
+              <h3>MS in Computer Science</h3>
+              <p class="tl-org">Muhammad Ali Jinnah University (MAJU), Karachi</p>
+              <p class="tl-desc">
+                Thesis Advisor: <strong>Dr. Tafseer Ahmed Khan</strong>. First-author publication at
+                <strong>ACLing 2026</strong>. Focus on vocabulary-pruned Small Language Models, Perso-Arabic
+                tokenization, grounded RAG, and low-resource evaluation methodology.
+              </p>
+            </div>
+            <div class="timeline-item">
+              <span class="tl-date">Research Focus</span>
+              <h3>PhD Aspirations (2026 / 2027)</h3>
+              <p class="tl-org">Seeking PhD Positions in NLP, Multilingual LLMs &amp; Efficient AI</p>
+              <p class="tl-desc">
+                Interested in joining research labs investigating multilingual tokenization, small language model
+                adaptation, script-faithful generation, low-resource South Asian / Perso-Arabic NLP, and
+                hardware-efficient inference.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div id="contact">
+          <p class="eyebrow">Get in Touch</p>
+          <h2>Collaboration &amp; PhD Inquiries</h2>
+          <div class="contact-box">
+            <p>
+              I welcome inquiries from prospective PhD advisors, NLP labs, and collaborators working on
+              <strong>multilingual &amp; low-resource NLP, Small Language Models, South Asian languages,
+              or Perso-Arabic script modeling</strong>.
+            </p>
+            <ul class="contact-list">
+              <li><strong>Email:</strong> <a href="mailto:kashifturk014@gmail.com">kashifturk014@gmail.com</a></li>
+              <li><strong>Hugging Face:</strong> <a href="https://huggingface.co/Kashif786" target="_blank" rel="noopener noreferrer">huggingface.co/Kashif786</a></li>
+              <li><strong>GitHub:</strong> <a href="https://github.com/kashifaliturk" target="_blank" rel="noopener noreferrer">github.com/kashifaliturk</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>&copy; 2026 Kashif Ali Turk &middot; Academic Research Webpage</span>
+      <span>Built for speed, clarity, and open science.</span>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
