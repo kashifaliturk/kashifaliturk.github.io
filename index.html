@@ -53,28 +53,30 @@
           </div>
           <h1>Kashif Ali Turk</h1>
           <p class="subtitle">
-            MS Computer Science Researcher &middot; Muhammad Ali Jinnah University (MAJU), Karachi
+            Graduate NLP Researcher &middot; Centre for Research &amp; Applications of AI Technologies (C-RAAT), Mohammad Ali Jinnah University (MAJU)
           </p>
           <p class="bio">
             I am a Natural Language Processing researcher (first author at <strong>ACLing 2026</strong>,
-            <em>8th International Conference on AI in Computational Linguistics</em>) working at the intersection of
+            published by <em>Elsevier Procedia Computer Science</em>) working at the intersection of
             <strong>Small Language Models (SLMs)</strong>, <strong>vocabulary &amp; tokenizer adaptation</strong>,
             and <strong>rigorous evaluation for low-resource South Asian and Perso-Arabic script languages</strong>.
-            Supervised by <strong>Dr. Tafseer Ahmed Khan</strong>, my work investigates why frontier multilingual models
+            Supervised by <strong>Dr. Tafseer Ahmed Khan</strong> at C-RAAT, my work investigates why frontier multilingual models
             over-fragment non-Latin scripts and suffer cross-language orthographic contamination&mdash;and how
             principled vocabulary surgery, lightweight continued pre-training, and edge quantization unlock
             high-fidelity, sovereign language AI under constrained academic compute budgets.
           </p>
           <p class="bio">
-            Using <strong>Sindhi</strong> (a 52-letter Perso-Arabic script spoken by 30M+ people) as an end-to-end
+            Using <strong>Sindhi</strong> (a 52-letter Perso-Arabic script spoken by 34M+ people) as an end-to-end
             empirical testbed, I design generalizable methods transferable across <strong>Urdu, Saraiki, Pashto,
             Balochi, Kashmiri, Shahmukhi Punjabi, Persian, and Arabic dialects</strong>&mdash;spanning open-weight
             3B&ndash;6B SLMs, multi-task encoders, 15-benchmark evaluation harnesses, and local quantized RAG systems.
           </p>
 
           <div class="link-row">
-            <a class="btn btn-primary" href="mailto:kashifturk014@gmail.com">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            <a class="btn btn-primary" href="assets/Kashif_Ali_Turk_Academic_CV.pdf" target="_blank" rel="noopener noreferrer">
+              Academic CV (PDF)
+            </a>
+            <a class="btn btn-outline" href="mailto:kashifturk014@gmail.com">
               Email
             </a>
             <a class="btn btn-outline" href="https://huggingface.co/Kashif786" target="_blank" rel="noopener noreferrer">
@@ -92,9 +94,6 @@
             <a class="btn btn-outline" href="#publications">
               Publications &amp; BibTeX
             </a>
-            <a class="btn btn-ghost" href="#contact" title="Add your CV PDF link in assets/cv.pdf">
-              CV (Upon Request)
-            </a>
           </div>
         </div>
 
@@ -105,7 +104,7 @@
           <div class="profile-meta">
             <div class="meta-item">
               <span class="meta-label">Affiliation</span>
-              <span class="meta-value">Muhammad Ali Jinnah University (MAJU)</span>
+              <span class="meta-value">C-RAAT Lab, Mohammad Ali Jinnah University (MAJU)</span>
             </div>
             <div class="meta-item">
               <span class="meta-label">Thesis Advisor</span>
@@ -217,8 +216,8 @@
           <p class="eyebrow">Scholarly Output</p>
           <h2>Publications &amp; Preprints</h2>
           <p class="section-desc">
-            Peer-reviewed conference research and active MS thesis work at Muhammad Ali Jinnah University (MAJU)
-            with all models, tokenizers, datasets, and evaluation protocols released openly for reproducibility.
+            Peer-reviewed conference and journal research alongside active MS thesis work at C-RAAT, Mohammad Ali
+            Jinnah University (MAJU), with all models, tokenizers, datasets, and evaluation protocols released openly.
           </p>
         </div>
 
@@ -226,34 +225,39 @@
           <article class="pub-item">
             <div class="pub-badge-col">
               <span class="venue-badge venue-primary">ACLing 2026</span>
-              <span class="status-tag">Peer-Reviewed &middot; First Author</span>
+              <span class="status-tag">Elsevier Procedia &middot; First Author</span>
             </div>
             <div class="pub-body">
               <h3>Fix the Tokenizer First: Vocabulary Extension and Continued Pre-training for Sindhi</h3>
-              <p class="pub-authors"><strong>Kashif Ali Turk</strong>, Tafseer Ahmed Khan</p>
-              <p class="pub-venue">8th International Conference on AI in Computational Linguistics (ACLing 2026), 25&ndash;26 November 2026 &middot; The British University in Dubai, UAE / Jadara University, Jordan (Paper ID: 314)</p>
+              <p class="pub-authors"><strong>Kashif Ali Turk</strong>, Tafseer Ahmed</p>
+              <p class="pub-venue">8th International Conference on AI in Computational Linguistics (ACLing 2026), published by Elsevier <em>Procedia Computer Science</em> (Open Access CC BY-NC-ND 4.0, Paper ID: 314) &middot; 25&ndash;26 Nov 2026, Dubai, UAE / Jordan</p>
               <p class="pub-abstract">
-                Demonstrates that resolving subword fragmentation prior to continued pre-training substantially
-                improves representation quality for low-resource Perso-Arabic Sindhi. Releases vocabulary-extended
-                multilingual encoders and CPT checkpoints (<code>sindhi-mbert-base-136k-cpt</code>, validation
-                perplexity <code>13.83</code>, eliminating <code>[UNK]</code> fragmentation on 52-letter Sindhi)
-                alongside strong downstream transfer in joint multi-task NER, POS tagging, and sentiment
-                classification (<code>Sindhi-DistilmBERT-MultiTask</code>, <code>147.80M</code> params).
+                Extends mDistilBERT and mBERT by <code>+16,974</code> Sindhi WordPiece tokens (<code>119.5K &rarr; 136.5K</code>),
+                reducing Sindhi subword fertility from <code>1.77 &rarr; 1.19</code> (<code>32.7%</code> sequence compression
+                and <code>7.4h &rarr; 2.25h</code> CPT speedup on L40S). While vocabulary extension or CPT alone yields mixed
+                transfer, their combination boosts NER Macro-F1 from <code>0.50 &rarr; 0.79</code> (<code>+58%</code>,
+                outperforming unadapted <code>270M</code> XLM-R-base at <code>0.72</code>; mBERT reaches <code>0.83</code>)
+                and POS from <code>0.80 &rarr; 0.97</code> (<code>+20%</code>). Further uncovers <strong>script-driven
+                catastrophic forgetting</strong>: shared Perso-Arabic languages degrade sharply (Arabic <code>-86.3%</code>,
+                Urdu <code>-45.4%</code> MLM MRR) compared to Devanagari Hindi (<code>-7.1%</code>) and English (<code>-6.9%</code>).
               </p>
               <div class="pub-links">
-                <a class="pill" href="https://acling2026.netlify.app/c/acl26-314-a1/" target="_blank" rel="noopener noreferrer">Verified Credential (ACL26-314-A1)</a>
+                <a class="pill" href="assets/papers/ACLing2026_Fix_the_Tokenizer_First_314.pdf" target="_blank" rel="noopener noreferrer">Paper PDF</a>
+                <a class="pill" href="assets/papers/ACLing2026_Slides_314.pdf" target="_blank" rel="noopener noreferrer">Slides PDF</a>
+                <a class="pill" href="https://acling2026.netlify.app/c/acl26-314-a1/" target="_blank" rel="noopener noreferrer">Verified Credential</a>
+                <a class="pill" href="https://huggingface.co/Kashif786/Sindhi-DistilmBERT-MultiTask" target="_blank" rel="noopener noreferrer">MultiTask Model</a>
                 <a class="pill" href="https://huggingface.co/Kashif786/sindhi-mbert-base-136k-cpt" target="_blank" rel="noopener noreferrer">mBERT-136k CPT</a>
-                <a class="pill" href="https://huggingface.co/Kashif786/Sindhi-DistilmBERT-MultiTask" target="_blank" rel="noopener noreferrer">MultiTask Encoder</a>
-                <a class="pill" href="https://huggingface.co/Kashif786/mbert-sindhi-tokenizer" target="_blank" rel="noopener noreferrer">mBERT Tokenizer</a>
                 <button class="pill pill-btn" type="button" data-bib="bib-acling2026">Copy BibTeX</button>
               </div>
               <pre id="bib-acling2026" class="bibtex-box" hidden>@inproceedings{turk2026fixtokenizer,
   title     = {Fix the Tokenizer First: Vocabulary Extension and Continued Pre-training for Sindhi},
-  author    = {Kashif Ali Turk and Tafseer Ahmed Khan},
-  booktitle = {Proceedings of the 8th International Conference on AI in Computational Linguistics (ACLing 2026)},
+  author    = {Turk, Kashif Ali and Ahmed, Tafseer},
+  booktitle = {8th International Conference on AI in Computational Linguistics (ACLing 2026)},
+  series    = {Procedia Computer Science},
+  publisher = {Elsevier},
   year      = {2026},
   month     = {November},
-  note      = {Paper ID: 314; Credential: https://acling2026.netlify.app/c/acl26-314-a1/}
+  url       = {https://kashifaliturk.github.io/assets/papers/ACLing2026_Fix_the_Tokenizer_First_314.pdf}
 }</pre>
             </div>
           </article>
@@ -299,7 +303,7 @@
             <div class="pub-body">
               <h3>Vocabulary-Pruned and Orthographically Pure Small Language Models for Low-Resource Perso-Arabic NLP: A Comprehensive Study on Sindhi</h3>
               <p class="pub-authors"><strong>Kashif Ali Turk</strong>, Tafseer Ahmed Khan</p>
-              <p class="pub-venue">Department of Computer Science, Muhammad Ali Jinnah University (MAJU), Karachi</p>
+              <p class="pub-venue">C-RAAT Lab, Department of Computer Science, Mohammad Ali Jinnah University (MAJU), Karachi</p>
               <p class="pub-abstract">
                 Introduces modality- and vocabulary-pruned Gemma-4 architectures (<code>5.74B</code> E4B and
                 <code>3.27B</code> E2B) with a 132,608-token optimal Sindhi BPE tokenizer, Stage-1 CPT
@@ -320,7 +324,7 @@
   title        = {Vocabulary-Pruned and Orthographically Pure Small Language Models for Low-Resource Perso-Arabic NLP: A Comprehensive Study on Sindhi},
   author       = {Kashif Ali Turk and Tafseer Ahmed Khan},
   year         = {2026},
-  institution  = {Muhammad Ali Jinnah University (MAJU), Karachi},
+  institution  = {Mohammad Ali Jinnah University (MAJU), Karachi},
   howpublished = {\url{https://huggingface.co/Kashif786/sindhi-gemma-4-E4B-it-132k-v2-sft}}
 }</pre>
             </div>
@@ -709,13 +713,13 @@
           <h2>Education</h2>
           <div class="timeline">
             <div class="timeline-item">
-              <span class="tl-date">Feb 2025 &ndash; Present</span>
-              <h3>MS in Computer Science (AI / Data Science)</h3>
-              <p class="tl-org">Mohammad Ali Jinnah University (MAJU), Karachi</p>
+              <span class="tl-date">Jan 2025 &ndash; Feb 2027 (Expected)</span>
+              <h3>MS in Computer Science (AI &amp; Data Science)</h3>
+              <p class="tl-org">C-RAAT Lab, Mohammad Ali Jinnah University (MAJU), Karachi</p>
               <p class="tl-desc">
                 Thesis Advisor: <strong>Dr. Tafseer Ahmed Khan</strong>. First-author publication at
-                <strong>ACLing 2026</strong>. Focus on vocabulary-pruned Small Language Models, Perso-Arabic
-                tokenization, grounded RAG, and low-resource evaluation methodology.
+                <strong>ACLing 2026</strong> (Elsevier <em>Procedia Computer Science</em>). Focus on vocabulary-pruned
+                Small Language Models, Perso-Arabic tokenization, grounded RAG, and low-resource evaluation.
               </p>
             </div>
             <div class="timeline-item">
@@ -723,8 +727,8 @@
               <h3>BS in Information Technology</h3>
               <p class="tl-org">University of Sindh, Jamshoro</p>
               <p class="tl-desc">
-                Co-authored peer-reviewed Mistral-7B PEFT research published in
-                <em>VAWKUM Transactions on Computer Sciences</em> (2024).
+                <strong>Honors:</strong> <em>Best Final Year Project Award</em> (LLM Fine-Tuning for Code Generation;
+                published in <em>VAWKUM Transactions on Computer Sciences</em>, 2024).
               </p>
             </div>
           </div>
@@ -773,6 +777,7 @@
               inference</strong>.
             </p>
             <ul class="contact-list">
+              <li><strong>Academic CV:</strong> <a href="assets/Kashif_Ali_Turk_Academic_CV.pdf" target="_blank" rel="noopener noreferrer">Download Academic CV (PDF)</a></li>
               <li><strong>Email:</strong> <a href="mailto:kashifturk014@gmail.com">kashifturk014@gmail.com</a></li>
               <li><strong>ORCID:</strong> <a href="https://orcid.org/0009-0007-8188-7203" target="_blank" rel="noopener noreferrer">0009-0007-8188-7203</a></li>
               <li><strong>Hugging Face:</strong> <a href="https://huggingface.co/Kashif786" target="_blank" rel="noopener noreferrer">huggingface.co/Kashif786</a></li>
